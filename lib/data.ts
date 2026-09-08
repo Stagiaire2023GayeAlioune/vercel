@@ -294,7 +294,7 @@ export const aboutContent = {
     {
       category: "Frontend Web",
       items:
-        "React 19, Create React App, Next.js, Vite, React Router, Axios, Tailwind, shadcn/ui, TanStack Query, i18next, xlsx, currency-codes, Bootstrap 3, jQuery",
+        "React 18/19 + TypeScript, Vite, CRA, Next.js, Wouter, React Router, TanStack Query (+ Virtual), React Hook Form + Zod, Tailwind, shadcn/ui (Radix), Framer Motion, Recharts, Leaflet / React-Leaflet, Lucide / React Icons, TipTap, Uppy, Daily.co (visioconférence), html2canvas / html2pdf / jsPDF, Tesseract.js, face-api, Axios, i18next, xlsx, currency-codes, Bootstrap 3, jQuery",
     },
     {
       category: "Application .NET",
@@ -304,7 +304,7 @@ export const aboutContent = {
     {
       category: "Backend Node.js",
       items:
-        "Node.js, Express 5, TypeScript, Django, APIs REST, mssql, Redis, Bull / BullMQ, Passport, Joi, Multer, Sharp, PDFKit, QRCode, dotenv, nodemon",
+        "Node.js, Express (+ Express 5), TypeScript, Passport.js (auth locale), express-session, connect-pg-simple, Drizzle ORM + Drizzle Kit, bcryptjs, Zod, Joi, Multer / express-fileupload, Nodemailer + SendGrid, node-cron, Sharp, PDFKit / pdf-parse / pdfjs-dist / Puppeteer, xlsx / PapaParse, IMAP (imap-simple), WebSocket (ws), Redis, Bull / BullMQ, compression, cookie-parser, dotenv, Django, APIs REST",
     },
     {
       category: "Mobile",
@@ -316,23 +316,29 @@ export const aboutContent = {
         "whatsapp-web.js, whatsapp-server (Express, BullMQ, ioredis, node-cron, PDFKit), whatsapp-invoice-worker (mssql, PDFKit), Passport Telegram",
     },
     {
-      category: "IA & Data Science",
+      category: "IA, OCR & cloud",
       items:
-        "ML, DL, NLP, Vision, RAG, FAISS, OCR, OpenAI, Google GenAI (Gemini), Kling API, PyTorch + CUDA, Diffusers, Transformers, Accelerate, Stable Video Diffusion, Hugging Face, edge-tts, FFmpeg",
+        "ML, DL, NLP, Vision, RAG, FAISS, OpenAI, Google Gemini (@google/generative-ai), Kling API, Tesseract.js, face-api, Google Cloud Storage, Google APIs / Auth, PyTorch + CUDA, Diffusers, Transformers, Accelerate, Stable Video Diffusion, Hugging Face, edge-tts, FFmpeg",
     },
     {
       category: "Données & infra",
       items:
-        "Microsoft SQL Server (Octopus), PostgreSQL, MySQL, Redis, Drizzle ORM, Entity Framework 6, fichiers .env, WebSocket, workers, files d'attente",
+        "PostgreSQL (pg), Microsoft SQL Server (Octopus), MySQL, Redis, Drizzle ORM + migrations, Entity Framework 6, WebSocket, workers, files d'attente, fichiers .env",
     },
     {
       category: "Paiements & intégrations",
       items:
-        "Stripe, Stripe.net, PayPal, Wave, Flutterwave, Twilio, OAuth, Google APIs, JWT, Modernizr",
+        "Stripe, Stripe.net, PayPal, Wave, Flutterwave, Twilio, OAuth, Google APIs, JWT, Daily.co, SendGrid, Nodemailer, IMAP",
+    },
+    {
+      category: "Libs métier",
+      items:
+        "date-fns / date-fns-tz, docxtemplater / mammoth (Word), adm-zip / pizzip, sanitize-html / cheerio, geoip-lite, crypto-js, currency-codes",
     },
     {
       category: "DevOps & outils",
-      items: "Git, Docker, CI/CD, IIS, monitoring, tests, Postman, Streamlit, RunPod",
+      items:
+        "TypeScript, tsx / esbuild, PostCSS / Autoprefixer, Git, Docker, CI/CD, IIS, monitoring, tests, Postman, Streamlit, RunPod, déploiement Node (crm.synergiemarketingroup.fr)",
     },
   ],
   languages: [
@@ -342,8 +348,8 @@ export const aboutContent = {
     { group: "Programmation système", items: "C++" },
   ],
   tools: [
-    { group: "BI & reporting", items: "Power BI, Tableau" },
-    { group: "Dashboards & UI", items: "Streamlit, Shiny, RunPod" },
-    { group: "Cloud & collab", items: "Azure, GCP, AWS, GitHub, Postman, Notion, Jira, Hugging Face" },
+    { group: "BI & reporting", items: "Power BI, Tableau, Recharts" },
+    { group: "Dashboards & UI", items: "Streamlit, Shiny, RunPod, shadcn/ui" },
+    { group: "Cloud & collab", items: "Azure, GCP, AWS, Google Cloud Storage, GitHub, Postman, Notion, Jira, Hugging Face" },
   ],
 };
