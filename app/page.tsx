@@ -25,11 +25,11 @@ export default function HomePage() {
 
       <section className="mt-12 md:mt-14">
         <SectionHeader title="Compétences techniques" />
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {aboutContent.techSkills.map((skill) => (
             <div key={skill.category} className="card p-5">
               <h3 className="font-semibold text-slate-900">{skill.category}</h3>
-              <p className="mt-2 text-sm text-slate-600">{skill.items}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{skill.items}</p>
             </div>
           ))}
         </div>

@@ -291,24 +291,59 @@ export const aboutContent = {
     "Résolution de problèmes complexes et prise de décision orientée impact",
   ],
   techSkills: [
-    { category: "IA & Data Science", items: "ML, DL, NLP, Vision, RAG, FAISS, OCR, OpenAI, Gemini" },
-    { category: "Backend", items: "Node.js, Express, TypeScript, Django, APIs REST" },
-    { category: "Frontend Web", items: "React 18, Next.js, Vite, Tailwind, shadcn/ui, TanStack Query" },
-    { category: "Mobile", items: "React Native, Expo, Flutter (Android/iOS)" },
-    { category: "Temps réel", items: "WebSocket, workers, Bull/BullMQ, notifications" },
-    { category: "Bases de données", items: "PostgreSQL, SQL Server, MySQL, Drizzle ORM" },
-    { category: "Intégrations", items: "WhatsApp, OAuth, Google APIs, Stripe, PayPal, Wave" },
-    { category: "DevOps", items: "Git, Docker, CI/CD, monitoring, tests" },
+    {
+      category: "Frontend Web",
+      items:
+        "React 19, Create React App, Next.js, Vite, React Router, Axios, Tailwind, shadcn/ui, TanStack Query, i18next, xlsx, currency-codes, Bootstrap 3, jQuery",
+    },
+    {
+      category: "Application .NET",
+      items:
+        "ASP.NET MVC 5 (.NET Framework 4.7.2), Entity Framework 6, IIS / IIS Express, JWT, Newtonsoft.Json, iText, Rotativa (PDF), Stripe.net, Twilio, Flutterwave",
+    },
+    {
+      category: "Backend Node.js",
+      items:
+        "Node.js, Express 5, TypeScript, Django, APIs REST, mssql, Redis, Bull / BullMQ, Passport, Joi, Multer, Sharp, PDFKit, QRCode, dotenv, nodemon",
+    },
+    {
+      category: "Mobile",
+      items: "Expo 53, React Native 0.79, Flutter (Android/iOS), expo-secure-store, WebView, EAS Build",
+    },
+    {
+      category: "WhatsApp & automatisation",
+      items:
+        "whatsapp-web.js, whatsapp-server (Express, BullMQ, ioredis, node-cron, PDFKit), whatsapp-invoice-worker (mssql, PDFKit), Passport Telegram",
+    },
+    {
+      category: "IA & Data Science",
+      items:
+        "ML, DL, NLP, Vision, RAG, FAISS, OCR, OpenAI, Google GenAI (Gemini), Kling API, PyTorch + CUDA, Diffusers, Transformers, Accelerate, Stable Video Diffusion, Hugging Face, edge-tts, FFmpeg",
+    },
+    {
+      category: "Données & infra",
+      items:
+        "Microsoft SQL Server (Octopus), PostgreSQL, MySQL, Redis, Drizzle ORM, Entity Framework 6, fichiers .env, WebSocket, workers, files d'attente",
+    },
+    {
+      category: "Paiements & intégrations",
+      items:
+        "Stripe, Stripe.net, PayPal, Wave, Flutterwave, Twilio, OAuth, Google APIs, JWT, Modernizr",
+    },
+    {
+      category: "DevOps & outils",
+      items: "Git, Docker, CI/CD, IIS, monitoring, tests, Postman, Streamlit, RunPod",
+    },
   ],
   languages: [
-    { group: "Production & IA", items: "Python, TypeScript, SQL" },
-    { group: "Applications web", items: "JavaScript" },
+    { group: "Production & IA", items: "Python, TypeScript, SQL, C#" },
+    { group: "Applications web", items: "JavaScript, React, Node.js" },
     { group: "Analyse statistique", items: "R, Stata" },
     { group: "Programmation système", items: "C++" },
   ],
   tools: [
     { group: "BI & reporting", items: "Power BI, Tableau" },
-    { group: "Dashboards", items: "Streamlit, Shiny" },
-    { group: "Cloud & collab", items: "Azure, GCP, AWS, GitHub, Postman, Notion, Jira" },
+    { group: "Dashboards & UI", items: "Streamlit, Shiny, RunPod" },
+    { group: "Cloud & collab", items: "Azure, GCP, AWS, GitHub, Postman, Notion, Jira, Hugging Face" },
   ],
 };
