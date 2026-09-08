@@ -33,36 +33,36 @@ export default function HomePage() {
             </div>
           ))}
         </div>
-        <div className="mt-8 grid gap-8 lg:grid-cols-3">
-          <div>
-            <h3 className="text-lg font-bold text-slate-900">Langages</h3>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="card p-5">
+            <h3 className="text-base font-bold text-slate-900">Langages</h3>
             <ul className="mt-4 space-y-3 text-sm text-slate-600">
               {aboutContent.languages.map((l) => (
                 <li key={l.group}>
-                  <span className="font-medium text-slate-800">{l.group} :</span>{" "}
-                  {l.items}
+                  <span className="font-medium text-slate-800">{l.group}</span>
+                  <p className="mt-0.5 text-slate-600">{l.items}</p>
                 </li>
               ))}
             </ul>
           </div>
-          <div>
-            <h3 className="text-lg font-bold text-slate-900">Visualisation</h3>
+          <div className="card p-5">
+            <h3 className="text-base font-bold text-slate-900">Visualisation</h3>
             <ul className="mt-4 space-y-3 text-sm text-slate-600">
-              {aboutContent.tools.slice(0, 2).map((t) => (
+              {aboutContent.tools.slice(0, 3).map((t) => (
                 <li key={t.group}>
-                  <span className="font-medium text-slate-800">{t.group} :</span>{" "}
-                  {t.items}
+                  <span className="font-medium text-slate-800">{t.group}</span>
+                  <p className="mt-0.5 text-slate-600">{t.items}</p>
                 </li>
               ))}
             </ul>
           </div>
-          <div>
-            <h3 className="text-lg font-bold text-slate-900">Cloud & Collaboration</h3>
+          <div className="card p-5">
+            <h3 className="text-base font-bold text-slate-900">Cloud & Collaboration</h3>
             <ul className="mt-4 space-y-3 text-sm text-slate-600">
-              {aboutContent.tools.slice(2).map((t) => (
+              {aboutContent.tools.slice(3).map((t) => (
                 <li key={t.group}>
-                  <span className="font-medium text-slate-800">{t.group} :</span>{" "}
-                  {t.items}
+                  <span className="font-medium text-slate-800">{t.group}</span>
+                  <p className="mt-0.5 text-slate-600">{t.items}</p>
                 </li>
               ))}
             </ul>
