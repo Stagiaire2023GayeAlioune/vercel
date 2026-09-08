@@ -59,29 +59,38 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mt-14 grid gap-8 lg:grid-cols-2">
-        <div>
-          <h2 className="section-title">Domaines d'intervention</h2>
-          <ul className="mt-4 space-y-2 text-sm text-slate-600">
-            {aboutContent.domains.map((item) => (
-              <li key={item} className="flex gap-2">
-                <span className="text-indigo-500">•</span>
-                {item}
-              </li>
-            ))}
-          </ul>
+      <section className="mt-14">
+        <h2 className="section-title">Domaines d&apos;intervention</h2>
+        <p className="section-subtitle mt-2">
+          Data, IA, web, mobile et automatisation — de l&apos;idée à la production.
+        </p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {aboutContent.domains.map((domain) => (
+            <article key={domain.category} className="card p-5">
+              <h3 className="text-base font-semibold text-slate-900">{domain.category}</h3>
+              <ul className="mt-3 space-y-2.5">
+                {domain.items.map((item) => (
+                  <li key={item} className="flex gap-2 text-sm leading-relaxed text-slate-600">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
-        <div>
-          <h2 className="section-title">Compétences comportementales</h2>
-          <ul className="mt-4 space-y-2 text-sm text-slate-600">
-            {aboutContent.softSkills.map((item) => (
-              <li key={item} className="flex gap-2">
-                <span className="text-indigo-500">•</span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
+      </section>
+
+      <section className="mt-14">
+        <h2 className="section-title">Compétences comportementales</h2>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+          {aboutContent.softSkills.map((item) => (
+            <li key={item} className="card flex gap-2 p-4 text-sm text-slate-600">
+              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500" />
+              {item}
+            </li>
+          ))}
+        </ul>
       </section>
 
     </>

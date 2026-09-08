@@ -277,12 +277,46 @@ export const aboutContent = {
     ],
   },
   domains: [
-    "Analyse exploratoire, statistique avancée et modélisation prédictive pour transformer la donnée en insights actionnables",
-    "Conception, entraînement et optimisation de modèles Machine Learning et Deep Learning (classification, régression, NLP, vision)",
-    "Déploiement et industrialisation de solutions data/IA en production (API, pipelines, monitoring, MLOps léger)",
-    "Traitement de données complexes : nettoyage, feature engineering, séries temporelles et qualité des jeux de données",
-    "Visualisation, reporting et tableaux de bord décisionnels (Power BI, Streamlit, dashboards sur mesure)",
-    "IA appliquée : RAG, OCR, LLM et automatisation de processus à partir de données structurées et non structurées",
+    {
+      category: "Data Science & Analytics",
+      items: [
+        "Analyse exploratoire, statistique avancée et modélisation prédictive pour transformer la donnée en insights actionnables",
+        "Traitement de données complexes : nettoyage, feature engineering, séries temporelles et qualité des jeux de données",
+        "Visualisation, reporting et tableaux de bord décisionnels (Power BI, Streamlit, dashboards sur mesure)",
+      ],
+    },
+    {
+      category: "IA & Machine Learning",
+      items: [
+        "Conception, entraînement et optimisation de modèles ML / DL (classification, régression, NLP, vision)",
+        "IA appliquée : RAG, OCR, LLM et automatisation de processus sur données structurées et non structurées",
+        "Déploiement et industrialisation data/IA en production (API, pipelines, monitoring, MLOps léger)",
+      ],
+    },
+    {
+      category: "Développement Web",
+      items: [
+        "Applications full-stack modernes (React, Next.js, Vite, TypeScript) avec UI soignée et performances élevées",
+        "APIs REST sécurisées, authentification (JWT, sessions, OAuth) et intégrations métier (paiements, mails, WhatsApp)",
+        "CRM, plateformes métier et outils collaboratifs : dashboards, temps réel (WebSocket), exports PDF/Excel",
+      ],
+    },
+    {
+      category: "Développement Mobile",
+      items: [
+        "Applications iOS / Android avec React Native, Expo et Flutter",
+        "Expériences mobiles connectées au backend (API, auth sécurisée, notifications, WebView)",
+        "Publication et industrialisation mobile (EAS Build, stores, configuration multi-environnements)",
+      ],
+    },
+    {
+      category: "Automatisation & intégrations",
+      items: [
+        "Automatisation WhatsApp, workers, files d'attente (Bull/BullMQ) et tâches planifiées",
+        "Intégrations cloud et services tiers : Stripe, Twilio, Google APIs, SendGrid, stockage cloud",
+        "Architecture .NET / Node.js pour systèmes métier existants (ASP.NET MVC, SQL Server, IIS)",
+      ],
+    },
   ],
   softSkills: [
     "Communication claire, esprit d'équipe et collaboration transverse",
