@@ -2,6 +2,7 @@ export const siteConfig = {
   name: "Alioune Gaye",
   title: "Data Scientist & Full-Stack AI Developer",
   tagline: "Data Workers",
+  founder: "Fondateur de l'entreprise AI & ClairData Solutions",
   description:
     "Portfolio d'Alioune Gaye — Data Scientist, développeur full-stack et expert IA. Solutions data, web, mobile et automatisation métier.",
   profileImage:

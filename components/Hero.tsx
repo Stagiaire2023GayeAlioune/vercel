@@ -33,6 +33,9 @@ export function Hero() {
             <p className="mt-1 text-sm text-slate-300 md:text-base">
               {siteConfig.title}
             </p>
+            <p className="mt-1.5 text-sm font-medium text-sky-300/95 md:text-[0.95rem]">
+              {siteConfig.founder}
+            </p>
             <Typewriter />
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-400 md:text-[0.925rem]">
               Solutions data, IA et web pour accélérer la transformation
