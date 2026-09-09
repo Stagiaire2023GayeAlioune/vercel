@@ -1,14 +1,16 @@
+"use client";
+
 import Image from "next/image";
 import { SectionHeader } from "@/components/SectionHeader";
-import { aboutContent, siteConfig } from "@/lib/data";
+import { siteConfig } from "@/lib/data";
+import { useLanguage } from "@/lib/i18n";
 
 export default function AboutPage() {
+  const { t } = useLanguage();
+
   return (
     <>
-      <SectionHeader
-        title="À propos de moi"
-        subtitle="Data Scientist, développeur full-stack et spécialiste IA & automatisation."
-      />
+      <SectionHeader title={t.about.title} subtitle={t.about.subtitle} />
 
       <div className="grid gap-10 lg:grid-cols-[280px_1fr]">
         <div className="relative mx-auto aspect-square w-full max-w-[280px] overflow-hidden rounded-3xl border border-slate-200 shadow-lg lg:mx-0">
@@ -21,17 +23,17 @@ export default function AboutPage() {
           />
         </div>
         <div className="space-y-4 text-slate-600 leading-relaxed">
-          {aboutContent.intro.map((p) => (
+          {t.about.intro.map((p) => (
             <p key={p.slice(0, 40)}>{p}</p>
           ))}
         </div>
       </div>
 
       <section className="mt-14">
-        <h2 className="section-title">Éducation</h2>
+        <h2 className="section-title">{t.about.educationTitle}</h2>
         <ul className="mt-4 space-y-3">
-          {aboutContent.education.map((item) => (
-            <li key={item} className="card text-sm text-slate-600">
+          {t.about.education.map((item) => (
+            <li key={item} className="card p-5 text-sm text-slate-600">
               {item}
             </li>
           ))}
@@ -39,12 +41,10 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="section-title">Domaines d&apos;intervention</h2>
-        <p className="section-subtitle mt-2">
-          Data, IA, web, mobile et automatisation — de l&apos;idée à la production.
-        </p>
+        <h2 className="section-title">{t.about.domainsTitle}</h2>
+        <p className="section-subtitle mt-2">{t.about.domainsSubtitle}</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {aboutContent.domains.map((domain) => (
+          {t.about.domains.map((domain) => (
             <article key={domain.category} className="card p-5">
               <h3 className="text-base font-semibold text-slate-900">{domain.category}</h3>
               <ul className="mt-3 space-y-2.5">
@@ -61,9 +61,9 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="section-title">Compétences comportementales</h2>
+        <h2 className="section-title">{t.about.softSkillsTitle}</h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-          {aboutContent.softSkills.map((item) => (
+          {t.about.softSkills.map((item) => (
             <li key={item} className="card flex gap-2 p-4 text-sm text-slate-600">
               <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500" />
               {item}
@@ -71,7 +71,6 @@ export default function AboutPage() {
           ))}
         </ul>
       </section>
-
     </>
   );
 }

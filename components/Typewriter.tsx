@@ -1,15 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { typewriterTexts } from "@/lib/data";
+import { useLanguage } from "@/lib/i18n";
 
 export function Typewriter() {
+  const { t, locale } = useLanguage();
+  const texts = t.typewriter;
   const [index, setIndex] = useState(0);
   const [text, setText] = useState("");
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    const full = typewriterTexts[index];
+    setIndex(0);
+    setText("");
+    setDeleting(false);
+  }, [locale]);
+
+  useEffect(() => {
+    const full = texts[index % texts.length];
     const timeout = setTimeout(
       () => {
         if (!deleting) {
@@ -23,14 +31,14 @@ export function Typewriter() {
           setText(next);
           if (next === "") {
             setDeleting(false);
-            setIndex((i) => (i + 1) % typewriterTexts.length);
+            setIndex((i) => (i + 1) % texts.length);
           }
         }
       },
       deleting ? 45 : 90
     );
     return () => clearTimeout(timeout);
-  }, [text, deleting, index]);
+  }, [text, deleting, index, texts]);
 
   return (
     <p className="mt-2 text-base font-medium text-sky-300 md:text-lg">

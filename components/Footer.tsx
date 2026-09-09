@@ -1,12 +1,17 @@
+"use client";
+
 import { Linkedin, Mail } from "lucide-react";
 import { siteConfig } from "@/lib/data";
+import { useLanguage } from "@/lib/i18n";
 
 export function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className="mt-20 border-t border-slate-200 bg-white">
       <div className="mx-auto max-w-6xl px-4 py-12 md:px-6">
         <div className="flex flex-col items-center gap-6 text-center">
-          <p className="text-sm font-semibold text-slate-900">Mes contacts</p>
+          <p className="text-sm font-semibold text-slate-900">{t.footer.contacts}</p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <a
               href={siteConfig.linkedin}

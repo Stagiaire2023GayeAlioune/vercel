@@ -1,10 +1,15 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Typewriter } from "./Typewriter";
 import { siteConfig } from "@/lib/data";
+import { useLanguage } from "@/lib/i18n";
 
 export function Hero() {
+  const { t } = useLanguage();
+
   return (
     <section className="relative overflow-hidden rounded-2xl border border-slate-200/60 bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 shadow-lg">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(99,102,241,0.22),transparent_50%),radial-gradient(ellipse_at_bottom_right,rgba(14,165,233,0.12),transparent_45%)]" />
@@ -34,26 +39,25 @@ export function Hero() {
               {siteConfig.title}
             </p>
             <p className="mt-1.5 text-sm font-medium text-sky-300/95 md:text-[0.95rem]">
-              {siteConfig.founder}
+              {t.founder}
             </p>
             <Typewriter />
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-400 md:text-[0.925rem]">
-              Solutions data, IA et web pour accélérer la transformation
-              numérique des entreprises.
+              {t.heroLead}
             </p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-3 md:justify-start">
               <Link
                 href="/projects"
                 className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-100"
               >
-                Voir mes projets
+                {t.ctaProjects}
                 <ArrowRight size={15} />
               </Link>
               <a
                 href="#expertise"
                 className="inline-flex items-center gap-2 rounded-lg border border-white/20 px-4 py-2 text-sm font-medium text-white/90 transition hover:border-white/35 hover:bg-white/5"
               >
-                Domaines d&apos;expertise
+                {t.ctaExpertise}
                 <ChevronDown size={15} />
               </a>
             </div>

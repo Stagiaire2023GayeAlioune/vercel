@@ -1,16 +1,20 @@
+"use client";
+
 import { ProjectCard } from "@/components/ProjectCard";
 import { SectionHeader } from "@/components/SectionHeader";
-import { projectSections } from "@/lib/data";
+import { useLanguage } from "@/lib/i18n";
 
 export default function ProjectsPage() {
+  const { t } = useLanguage();
+
   return (
     <>
       <SectionHeader
-        title="Mes projets"
-        subtitle="Portfolio structuré : Data/IA, produits digitaux et plateformes métier."
+        title={t.projectsPage.title}
+        subtitle={t.projectsPage.subtitle}
       />
 
-      {projectSections.map((section) => (
+      {t.projectSections.map((section) => (
         <section key={section.id} className="mb-16 last:mb-0">
           <h2 className="mb-6 text-xl font-bold text-slate-900 md:text-2xl">
             {section.title}
