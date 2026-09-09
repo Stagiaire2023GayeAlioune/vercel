@@ -39,27 +39,6 @@ export default function AboutPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="section-title">{aboutContent.internship.title}</h2>
-        <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-start">
-          <Image
-            src={aboutContent.internship.logo}
-            alt="Institut Lumière Matière"
-            width={180}
-            height={80}
-            className="rounded-xl border border-slate-200 bg-white p-3"
-          />
-          <ul className="space-y-3 text-sm leading-relaxed text-slate-600">
-            {aboutContent.internship.items.map((item) => (
-              <li key={item} className="flex gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="mt-14">
         <h2 className="section-title">Domaines d&apos;intervention</h2>
         <p className="section-subtitle mt-2">
           Data, IA, web, mobile et automatisation — de l&apos;idée à la production.

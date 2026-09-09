@@ -266,17 +266,6 @@ export const aboutContent = {
     "Master en Statistique, Modélisation et Science des données – Université Claude Bernard Lyon 1 (Bac +5)",
     "Formation Développeur Full-Stack : applications web, API, bases de données et bonnes pratiques de production",
   ],
-  internship: {
-    logo: "/LOGO.png",
-    title: "Expérience de fin d'études (UCBL)",
-    items: [
-      "Stage Master 2 SMSD au laboratoire Institut Lumière Matière (ILM), équipe FENNEC — Villeurbanne, France",
-      "Sujet : validation d'une approche TRF + IA pour la surveillance en temps réel des polluants dans les effluents industriels et municipaux",
-      "Contributions : analyse de données spectrales, pipelines Machine Learning et Deep Learning (CNN) pour identification et quantification",
-      "Outils : Python, R, Streamlit, classification, automatisation de protocoles",
-      "Impact : résultats prometteurs pour l'aide à la décision environnementale en temps réel",
-    ],
-  },
   domains: [
     {
       category: "Data Science & Analytics",
