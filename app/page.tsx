@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { FeaturedWork } from "@/components/FeaturedWork";
 import { Hero } from "@/components/Hero";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ServiceCard } from "@/components/ServiceCard";
@@ -14,7 +15,11 @@ export default function HomePage() {
     <>
       <Hero />
 
-      <section className="mt-8 md:mt-10">
+      <div className="mt-8 md:mt-10">
+        <FeaturedWork />
+      </div>
+
+      <section className="mt-12 md:mt-14">
         <SectionHeader
           id="expertise"
           title={t.home.expertiseTitle}
@@ -35,55 +40,6 @@ export default function HomePage() {
               <h3 className="font-semibold text-slate-900">{skill.category}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">{skill.items}</p>
             </div>
-          ))}
-        </div>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          <div className="card p-5">
-            <h3 className="text-base font-bold text-slate-900">{t.home.languagesTitle}</h3>
-            <ul className="mt-4 space-y-3 text-sm text-slate-600">
-              {t.languages.map((l) => (
-                <li key={l.group}>
-                  <span className="font-medium text-slate-800">{l.group}</span>
-                  <p className="mt-0.5 text-slate-600">{l.items}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="card p-5">
-            <h3 className="text-base font-bold text-slate-900">{t.home.visualizationTitle}</h3>
-            <ul className="mt-4 space-y-3 text-sm text-slate-600">
-              {t.tools.slice(0, 3).map((tool) => (
-                <li key={tool.group}>
-                  <span className="font-medium text-slate-800">{tool.group}</span>
-                  <p className="mt-0.5 text-slate-600">{tool.items}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="card p-5">
-            <h3 className="text-base font-bold text-slate-900">{t.home.cloudTitle}</h3>
-            <ul className="mt-4 space-y-3 text-sm text-slate-600">
-              {t.tools.slice(3).map((tool) => (
-                <li key={tool.group}>
-                  <span className="font-medium text-slate-800">{tool.group}</span>
-                  <p className="mt-0.5 text-slate-600">{tool.items}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="mt-12 md:mt-14">
-        <SectionHeader title={t.home.highlightsTitle} />
-        <div className="grid gap-4 md:grid-cols-3">
-          {t.highlights.map((item) => (
-            <article key={item.title} className="card p-5">
-              <h3 className="font-semibold text-slate-900">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                {item.description}
-              </p>
-            </article>
           ))}
         </div>
       </section>

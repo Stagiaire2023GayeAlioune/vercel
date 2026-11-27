@@ -9,13 +9,34 @@ export type Dictionary = {
   typewriter: string[];
   ctaProjects: string;
   ctaExpertise: string;
+  featured: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    cta: string;
+    roleLabel: string;
+    scopeLabel: string;
+    openLabel: string;
+    items: {
+      id: string;
+      name: string;
+      kicker: string;
+      company: string;
+      contact?: { label: string; href: string };
+      role: string;
+      status: string;
+      live: boolean;
+      summary: string;
+      points: string[];
+      stack: string[];
+      href?: string;
+      links?: { label: string; href: string }[];
+    }[];
+  };
   home: {
     expertiseTitle: string;
     expertiseSubtitle: string;
     skillsTitle: string;
-    languagesTitle: string;
-    visualizationTitle: string;
-    cloudTitle: string;
     highlightsTitle: string;
     discoverTitle: string;
     discoverText: string;
@@ -47,87 +68,66 @@ export type Dictionary = {
     title: string;
     projects: Project[];
   }[];
+  ocr: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    play: string;
+    pause: string;
+    replay: string;
+    sceneLabel: string;
+    live: string;
+    write: string;
+    back: string;
+    scenes: { kicker: string; title: string; text: string }[];
+    blocks: { title: string; text: string }[];
+  };
   techSkills: { category: string; items: string }[];
-  languages: { group: string; items: string }[];
-  tools: { group: string; items: string }[];
 };
 
 const techSkillsShared = [
   {
-    categoryKey: "frontend",
-    items:
-      "React 18/19 + TypeScript, Vite, CRA, Next.js, Wouter, React Router, TanStack Query (+ Virtual), React Hook Form + Zod, Tailwind, shadcn/ui (Radix), Framer Motion, Recharts, Leaflet / React-Leaflet, Lucide / React Icons, TipTap, Uppy, Daily.co, html2canvas / html2pdf / jsPDF, Tesseract.js, face-api, Axios, i18next, xlsx, currency-codes, Bootstrap 3, jQuery",
+    categoryKey: "languages",
+    items: "Python, R, SQL, Stata, TypeScript, JavaScript, C#, Dart",
   },
   {
-    categoryKey: "dotnet",
-    items:
-      "ASP.NET MVC 5 (.NET Framework 4.7.2), Entity Framework 6, IIS / IIS Express, JWT, Newtonsoft.Json, iText, Rotativa (PDF), Stripe.net, Twilio, Flutterwave",
+    categoryKey: "interfaces",
+    items: "React, Next.js, Tailwind, Flutter, Expo",
   },
   {
     categoryKey: "backend",
-    items:
-      "Node.js, Express (+ Express 5), TypeScript, Passport.js, express-session, connect-pg-simple, Drizzle ORM + Drizzle Kit, bcryptjs, Zod, Joi, Multer / express-fileupload, Nodemailer + SendGrid, node-cron, Sharp, PDFKit / pdf-parse / pdfjs-dist / Puppeteer, xlsx / PapaParse, IMAP (imap-simple), WebSocket (ws), Redis, Bull / BullMQ, compression, cookie-parser, dotenv, Django, REST APIs",
+    items: "Node.js, ASP.NET, Django, PostgreSQL, SQL Server, Redis",
   },
   {
-    categoryKey: "mobile",
-    items: "Expo 53, React Native 0.79, Flutter (Android/iOS), expo-secure-store, WebView, EAS Build",
+    categoryKey: "dataAi",
+    items: "Power BI, Tableau, Streamlit, OpenAI, PyTorch, Hugging Face",
   },
   {
-    categoryKey: "whatsapp",
-    items:
-      "whatsapp-web.js, whatsapp-server (Express, BullMQ, ioredis, node-cron, PDFKit), whatsapp-invoice-worker (mssql, PDFKit), Passport Telegram",
+    categoryKey: "integrations",
+    items: "WhatsApp, Stripe, PayPal, Wave, Qonto, Stancer",
   },
   {
-    categoryKey: "ai",
-    items:
-      "ML, DL, NLP, Vision, RAG, FAISS, OpenAI, Google Gemini (@google/generative-ai), Kling API, Tesseract.js, face-api, Google Cloud Storage, Google APIs / Auth, PyTorch + CUDA, Diffusers, Transformers, Accelerate, Stable Video Diffusion, Hugging Face, edge-tts, FFmpeg",
-  },
-  {
-    categoryKey: "data",
-    items:
-      "PostgreSQL (pg), Microsoft SQL Server (Octopus), MySQL, Redis, Drizzle ORM + migrations, Entity Framework 6, WebSocket, workers, queues, .env files",
-  },
-  {
-    categoryKey: "payments",
-    items:
-      "Stripe, Stripe.net, PayPal, Wave, Flutterwave, Twilio, OAuth, Google APIs, JWT, Daily.co, SendGrid, Nodemailer, IMAP",
-  },
-  {
-    categoryKey: "business",
-    items:
-      "date-fns / date-fns-tz, docxtemplater / mammoth (Word), adm-zip / pizzip, sanitize-html / cheerio, geoip-lite, crypto-js, currency-codes",
-  },
-  {
-    categoryKey: "devops",
-    items:
-      "TypeScript, tsx / esbuild, PostCSS / Autoprefixer, Git, Docker, CI/CD, IIS, monitoring, tests, Postman, Streamlit, RunPod, Node production deploy (crm.synergiemarketingroup.fr)",
+    categoryKey: "production",
+    items: "Git, Docker, CI/CD, IIS, Azure, AWS, GCP",
   },
 ] as const;
 
 const techCategoryLabels = {
   fr: {
-    frontend: "Frontend Web",
-    dotnet: "Application .NET",
-    backend: "Backend Node.js",
-    mobile: "Mobile",
-    whatsapp: "WhatsApp & automatisation",
-    ai: "IA, OCR & cloud",
-    data: "Données & infra",
-    payments: "Paiements & intégrations",
-    business: "Libs métier",
-    devops: "DevOps & outils",
+    languages: "Langages",
+    interfaces: "Interfaces",
+    backend: "Backend et données",
+    dataAi: "Data et IA",
+    integrations: "Intégrations",
+    production: "Production",
   },
   en: {
-    frontend: "Web Frontend",
-    dotnet: ".NET Application",
-    backend: "Node.js Backend",
-    mobile: "Mobile",
-    whatsapp: "WhatsApp & Automation",
-    ai: "AI, OCR & Cloud",
-    data: "Data & Infrastructure",
-    payments: "Payments & Integrations",
-    business: "Business Libraries",
-    devops: "DevOps & Tools",
+    languages: "Languages",
+    interfaces: "Interfaces",
+    backend: "Backend and data",
+    dataAi: "Data and AI",
+    integrations: "Integrations",
+    production: "Production",
   },
 } as const;
 
@@ -146,7 +146,81 @@ const fr: Dictionary = {
   ],
   founder: "Fondateur de l'entreprise AI & ClairData Solutions",
   heroLead:
-    "Solutions data, IA et web pour accélérer la transformation numérique des entreprises.",
+    "Je conçois des produits métier de bout en bout : CRM, plateformes marketing et applications mobiles, de l'architecture jusqu'à la production.",
+  featured: {
+    eyebrow: "En ligne",
+    title: "Trois produits que je porte",
+    subtitle:
+      "Le CRM et WaaW tournent déjà en production. Narbi est en ligne, et je continue de le développer.",
+    cta: "Voir ces produits",
+    roleLabel: "Rôle",
+    scopeLabel: "Périmètre",
+    openLabel: "Voir le produit",
+    items: [
+      {
+        id: "crm",
+        name: "CRM Synergie Marketing Group",
+        kicker: "Vente terrain, réseau et pilotage",
+        company:
+          "Synergie Marketing Group (SASU, Six-Fours-les-Plages). Président : Eric Rostand.",
+        contact: {
+          label: "contact@synergiemarketingroup.fr",
+          href: "mailto:contact@synergiemarketingroup.fr",
+        },
+        role: "Conception et développement full-stack",
+        status: "En production",
+        live: true,
+        summary:
+          "CRM en production, utilisé par plusieurs centaines de vendeurs pour commercialiser les offres Free, Bouygues et SFR.",
+        points: [
+          "Plusieurs centaines de vendeurs actifs, sur le terrain et dans le réseau",
+          "Partenaires opérateurs : Free, Bouygues et SFR",
+          "Du prospect à la facture : recrutement, commissions, parrainage et tableaux de bord temps réel",
+        ],
+        stack: ["React", "TypeScript", "Node.js", "PostgreSQL", "WebSocket"],
+        href: "https://crm.synergiemarketingroup.fr",
+      },
+      {
+        id: "waaw",
+        name: "WaaW",
+        kicker: "Marketing multicanal pour les boutiques",
+        company: "WaaW Solutions Inc., Montréal (Québec)",
+        role: "Produit, architecture et évolutions",
+        status: "En production",
+        live: true,
+        summary:
+          "Plateforme en production : gestion de boutique, publication sur les réseaux, WhatsApp et vidéos marketing générées par IA.",
+        points: [
+          "Déjà en ligne : ventes, stock, factures et publication sur Facebook, Instagram, TikTok, YouTube, WhatsApp, LinkedIn, Snapchat et Pinterest",
+          "Vidéos marketing IA déjà branchées (Sora, Kling et autres) à partir des données produit",
+          "Agent IA prévu en 2027 : recommandation depuis les ventes et le stock, vidéo, publication et compte rendu",
+        ],
+        stack: ["ASP.NET", "Node.js", "React", "SQL Server", "Redis"],
+        href: "https://www.waaw.cloud/",
+      },
+      {
+        id: "narbi",
+        name: "Narbi",
+        kicker: "Application joueur et espace partenaires",
+        company: "Fintech Sénégal. Licence au Sénégal.",
+        role: "Application mobile, site joueur et programme partenaires",
+        status: "En développement",
+        live: false,
+        summary:
+          "Déjà en ligne, encore en développement. Application pour parier et jouer, plus un espace partenaires pour parrainer, suivre les revenus et les versements.",
+        points: [
+          "Paris sportifs, live, e-sport et casino, avec compte, coupon et portefeuille",
+          "Espace partenaires : inscription, code promo, liens joueurs et liens partenaires",
+          "Tableau de bord partenaire : statistiques, joueurs parrainés et historique des versements",
+        ],
+        stack: ["Flutter", "Dart", "React", "API REST"],
+        links: [
+          { label: "Site joueur", href: "https://narbi.sn" },
+          { label: "Espace partenaires", href: "https://partenaires.narbi.sn/" },
+        ],
+      },
+    ],
+  },
   typewriter: [
     "Data Science",
     "Développement Web",
@@ -158,15 +232,12 @@ const fr: Dictionary = {
   home: {
     expertiseTitle: "Mes domaines d'expertise",
     expertiseSubtitle:
-      "Des solutions data, IA et web conçues pour générer de la valeur métier.",
+      "Six domaines, du produit métier jusqu'à la mise en production.",
     skillsTitle: "Compétences techniques",
-    languagesTitle: "Langages",
-    visualizationTitle: "Visualisation",
-    cloudTitle: "Cloud & Collaboration",
-    highlightsTitle: "Réalisations récentes",
-    discoverTitle: "Découvrir mes projets",
+    highlightsTitle: "Ce que ces produits couvrent",
+    discoverTitle: "Le reste du portfolio",
     discoverText:
-      "Data/IA, plateformes métier, CRM, automatisation WhatsApp et solutions IA appliquées.",
+      "Data, IA, automatisation et autres plateformes déjà livrées, à côté du CRM, de WaaW et de Narbi.",
     discoverCta: "Voir le portfolio",
   },
   about: {
@@ -174,14 +245,15 @@ const fr: Dictionary = {
     subtitle:
       "Data Scientist, développeur full-stack et spécialiste IA & automatisation.",
     educationTitle: "Éducation",
-    domainsTitle: "Domaines d'intervention",
+    domainsTitle: "Domaines d'expertise",
     domainsSubtitle:
-      "Data, IA, web, mobile et automatisation — de l'idée à la production.",
+      "Les mêmes six domaines, avec le détail de ce que je prends en charge.",
     softSkillsTitle: "Compétences comportementales",
     intro: [
-      "Je suis Alioune Gaye, Data Scientist, statisticien et développeur full-stack orienté produits IA, automatisation métier et plateformes web/mobiles.",
-      "J'interviens de bout en bout : cadrage du besoin, architecture technique, développement, déploiement et amélioration continue.",
-      "Mon objectif est de transformer la donnée en valeur métier à travers des solutions concrètes, robustes, performantes et évolutives.",
+      "Je suis Alioune Gaye, Data Scientist, statisticien et développeur full-stack. Je construis des produits IA, des automatisations métier et des plateformes web et mobiles.",
+      "Je développe le CRM de Synergie Marketing Group, la plateforme de WaaW Solutions Inc. et Narbi pour Fintech Sénégal. Les deux premiers sont en production. Narbi est déjà en ligne, et je continue de le développer.",
+      "J'interviens de bout en bout : cadrage, architecture, développement, déploiement et amélioration continue.",
+      "Mon objectif est de transformer un besoin métier en produit fiable, rapide et utilisable au quotidien.",
     ],
     education: [
       "Master en Statistique, Modélisation et Science des données – Université Claude Bernard Lyon 1 (Bac +5)",
@@ -189,43 +261,51 @@ const fr: Dictionary = {
     ],
     domains: [
       {
-        category: "Data Science & Analytics",
+        category: "Produits métier",
         items: [
-          "Analyse exploratoire, statistique avancée et modélisation prédictive pour transformer la donnée en insights actionnables",
-          "Traitement de données complexes : nettoyage, feature engineering, séries temporelles et qualité des jeux de données",
-          "Visualisation, reporting et tableaux de bord décisionnels (Power BI, Streamlit, dashboards sur mesure)",
+          "CRM, plateformes marketing et applications mobiles, conçus pour un usage quotidien",
+          "Parcours complet : prospection, vente, paiement, recrutement ou espace partenaire",
+          "Du cadrage au produit en ligne, puis aux évolutions",
         ],
       },
       {
-        category: "IA & Machine Learning",
+        category: "Data science",
         items: [
-          "Conception, entraînement et optimisation de modèles ML / DL (classification, régression, NLP, vision)",
-          "IA appliquée : RAG, OCR, LLM et automatisation de processus sur données structurées et non structurées",
-          "Déploiement et industrialisation data/IA en production (API, pipelines, monitoring, MLOps léger)",
+          "Statistique, préparation des données et modèles prédictifs",
+          "Scoring, segmentation et lecture des indicateurs métier",
+          "Tableaux de bord pour suivre ventes, recrutement et finance",
         ],
       },
       {
-        category: "Développement Web",
+        category: "IA appliquée",
         items: [
-          "Applications full-stack modernes (React, Next.js, Vite, TypeScript) avec UI soignée et performances élevées",
-          "APIs REST sécurisées, authentification (JWT, sessions, OAuth) et intégrations métier (paiements, mails, WhatsApp)",
-          "CRM, plateformes métier et outils collaboratifs : dashboards, temps réel (WebSocket), exports PDF/Excel",
+          "LLM, RAG et OCR sur des documents et des bases internes",
+          "Génération de contenus marketing à partir des données produit",
+          "Vision et deep learning lorsque l'image est la donnée utile",
         ],
       },
       {
-        category: "Développement Mobile",
+        category: "Interfaces web et mobiles",
         items: [
-          "Applications iOS / Android avec React Native, Expo et Flutter",
-          "Expériences mobiles connectées au backend (API, auth sécurisée, notifications, WebView)",
-          "Publication et industrialisation mobile (EAS Build, stores, configuration multi-environnements)",
+          "Interfaces web avec React, Next.js et TypeScript",
+          "Applications Android et iOS avec Flutter et Expo",
+          "Parcours clairs pour vendeurs, commerçants, joueurs et partenaires",
         ],
       },
       {
-        category: "Automatisation & intégrations",
+        category: "API et intégrations",
         items: [
-          "Automatisation WhatsApp, workers, files d'attente (Bull/BullMQ) et tâches planifiées",
-          "Intégrations cloud et services tiers : Stripe, Twilio, Google APIs, SendGrid, stockage cloud",
-          "Architecture .NET / Node.js pour systèmes métier existants (ASP.NET MVC, SQL Server, IIS)",
+          "API Node.js et .NET, PostgreSQL et SQL Server",
+          "Authentification, temps réel et files de traitement",
+          "WhatsApp, paiements, e-mails et exports PDF ou Excel",
+        ],
+      },
+      {
+        category: "Mise en production",
+        items: [
+          "Déploiement, environnements et mises à jour sans couper le service",
+          "Sécurité, performance et surveillance des applications en ligne",
+          "Correction et évolution de produits déjà utilisés",
         ],
       },
     ],
@@ -239,98 +319,62 @@ const fr: Dictionary = {
   projectsPage: {
     title: "Mes projets",
     subtitle:
-      "Portfolio structuré : Data/IA, produits digitaux et plateformes métier.",
+      "Les trois produits en ligne, puis les autres plateformes et les projets data.",
   },
   footer: { contacts: "Mes contacts" },
   services: [
     {
-      icon: "chart",
-      title: "Data Science & Analytics",
+      icon: "building",
+      title: "Produits métier",
       description:
-        "Accompagnement complet en data science : nettoyage et préparation des données, création et optimisation de modèles Machine Learning et Deep Learning, évaluation des performances, visualisation des KPIs et déploiement en production de solutions prédictives actionnables.",
+        "CRM, plateformes marketing et applications mobiles, pensés pour les équipes qui les utilisent chaque jour.",
+    },
+    {
+      icon: "chart",
+      title: "Data science",
+      description:
+        "Statistique, préparation des données, modèles prédictifs et tableaux de bord pour décider sur des chiffres fiables.",
     },
     {
       icon: "brain",
-      title: "IA Générative & Prédictive",
+      title: "IA appliquée",
       description:
-        "LLM, RAG, OCR et modèles ML/DL pour automatiser les tâches métier et améliorer la performance opérationnelle.",
-    },
-    {
-      icon: "cog",
-      title: "API & Automatisation",
-      description:
-        "Conception d'API robustes et workflows automatisés (CRON, workers, intégrations tierces, notifications).",
-    },
-    {
-      icon: "server",
-      title: "Développement Backend",
-      description:
-        "Node.js, Express, TypeScript, Django, PostgreSQL/SQL Server, authentification sécurisée et services temps réel.",
+        "LLM, RAG, OCR et génération de contenu, branchés sur des documents et des données réelles.",
     },
     {
       icon: "layout",
-      title: "Frontend Web & Mobile",
+      title: "Interfaces web et mobiles",
       description:
-        "React, Next.js, Vite, Tailwind, shadcn/ui, React Native, Expo et Flutter pour web, Android et iOS.",
+        "React, Next.js, Flutter et Expo, pour le web, Android et iOS.",
     },
     {
-      icon: "puzzle",
-      title: "Intégrations Métier",
+      icon: "server",
+      title: "API et intégrations",
       description:
-        "WhatsApp, OAuth, Google APIs, SendGrid/Nodemailer, paiements (Stripe, PayPal, Wave), PDF/CSV/FEC/SEPA.",
-    },
-    {
-      icon: "dashboard",
-      title: "Dashboards & Pilotage",
-      description:
-        "Power BI, Streamlit et dashboards web sur mesure pour suivre ventes, productivité, recrutement et finance.",
-    },
-    {
-      icon: "database",
-      title: "Architecture Data",
-      description:
-        "Conception de schémas, migrations, ETL, qualité des données et optimisation SQL pour des systèmes fiables.",
-    },
-    {
-      icon: "graduation",
-      title: "Formation & Mentorat",
-      description:
-        "Accompagnement sur mesure en développement full-stack, data/IA, bonnes pratiques projet et montée en compétence.",
-    },
-    {
-      icon: "building",
-      title: "Solutions CRM Métier",
-      description:
-        "CRM adaptés au terrain : prospects, ventes, commissions, recrutement, facturation et suivi opérationnel.",
+        "Node.js, .NET, PostgreSQL, SQL Server, WhatsApp, paiements et échanges en temps réel.",
     },
     {
       icon: "cloud",
-      title: "Cloud, DevOps & Qualité",
+      title: "Mise en production",
       description:
-        "CI/CD, conteneurisation, monitoring, sécurité, performance et fiabilisation des applications en production.",
-    },
-    {
-      icon: "tool",
-      title: "Conseil & Cadrage Produit",
-      description:
-        "Audit fonctionnel/technique, priorisation roadmap, définition MVP et architecture pour livrer plus vite.",
+        "Déploiement, sécurité, performance et suivi des applications déjà en service.",
     },
   ],
   highlights: [
     {
       title: "CRM Synergie Marketing Group",
       description:
-        "CRM métier complet (prospects, clients, ventes, commissions) — Node.js, React, PostgreSQL, WebSocket.",
+        "En production. Plusieurs centaines de vendeurs, partenaires Free, Bouygues et SFR.",
     },
     {
-      title: "API OCR & LLM Immobilier",
+      title: "WaaW",
       description:
-        "Extraction, validation et structuration de documents administratifs (CNI, bulletins, contrats).",
+        "En production. Boutique, réseaux sociaux, WhatsApp et vidéo IA. Agent IA prévu en 2027.",
     },
     {
-      title: "Agent IA Juridique Multilingue",
+      title: "Narbi",
       description:
-        "Assistant RAG français/arabe (OpenAI + FAISS) pour interroger une base documentaire interne.",
+        "En ligne, encore en développement. Application joueur et espace partenaires : code promo, parrainage, statistiques et versements.",
     },
   ],
   projectSections: [
@@ -419,37 +463,29 @@ const fr: Dictionary = {
       title: "Plateformes & automatisation",
       projects: [
         {
-          title: "WaaW — Plateforme Social + WhatsApp",
-          description:
-            "Plateforme web de marketing multicanal : publication réseaux sociaux, OAuth, WhatsApp Web, diffusion en masse, statistiques et génération vidéo marketing.",
-          images: ["/waaw-login.png", "/waaw-home.png"],
-          link: { label: "Accéder à l'application", href: "https://www.waaw.cloud/" },
-          tags: ["Node.js", "Expo", "WhatsApp", "IA"],
-          details: [
-            {
-              label: "Vision",
-              text: "Centraliser création, organisation et diffusion marketing multicanal depuis un seul espace.",
-            },
-            {
-              label: "Focus",
-              text: "WhatsApp Web, historique complet, insights analytiques et workflow vidéo automatisé.",
-            },
-          ],
-        },
-        {
           title: "Vetafrik — Site vitrine & serveur WhatsApp",
           description:
             "Vitrine commerciale nutrition animale avec prise de commande via WhatsApp et génération automatique de bons PDF.",
-          image: "/veta.png",
           link: { label: "Accéder au site", href: "https://vetafrik.com/fr" },
           tags: ["Next.js", "SQL Server", "WhatsApp"],
         },
         {
-          title: "API OCR & LLM pour documents immobiliers",
+          title: "OCR Imo — dossiers de prêt immobilier",
           description:
-            "Extraction automatique de données structurées à partir de PDF et images grâce à l'OCR et aux LLM.",
+            "Mon produit, déjà ouvert aux tests et encore en développement. Il lit les pièces d'un dossier immobilier et en rend des données structurées, pour les courtiers, les agences et leurs clients.",
           image: "/api_ocr.png",
-          tags: ["OCR", "LLM", "API"],
+          tags: ["Produit personnel", "En test", "OCR", "LLM"],
+          details: [
+            {
+              label: "Cibles",
+              text: "Courtiers, agences immobilières et partenaires du crédit immobilier.",
+            },
+            {
+              label: "Recherche",
+              text: "Collaborateurs et partenaires de financement.",
+            },
+          ],
+          link: { label: "Voir le film et la présentation", href: "/ocr" },
         },
         {
           title: "Agent IA Juridique Multilingue",
@@ -460,45 +496,71 @@ const fr: Dictionary = {
         },
       ],
     },
-    {
-      id: "crm",
-      title: "Plateforme CRM métier",
-      projects: [
-        {
-          title: "CRM Métier Full-Stack — Vente Terrain / Télécom",
-          description:
-            "CRM complet : cycle client, commissions multi-systèmes, recrutement, facturation/comptabilité, messagerie interne et analytics.",
-          image: "/crm.png",
-          tags: ["React", "Node.js", "PostgreSQL", "WebSocket"],
-          details: [
-            {
-              label: "Utilité",
-              text: "Centraliser l'activité commerciale de prospect à facturation avec traçabilité et audit.",
-            },
-            {
-              label: "Stack",
-              text: "React 18, TypeScript, Vite, Node.js, Express, PostgreSQL, Drizzle ORM, WebSocket.",
-            },
-          ],
-        },
-      ],
-    },
   ],
   techSkills: buildTechSkills("fr"),
-  languages: [
-    { group: "Data & IA", items: "Python, R, SQL, Stata" },
-    { group: "Web full-stack", items: "TypeScript, JavaScript, HTML / CSS" },
-    { group: "Backend & mobile", items: "C# (.NET), Dart (Flutter), Node.js runtime" },
-    { group: "Systèmes & scripts", items: "C++, Bash, PowerShell, T-SQL" },
-  ],
-  tools: [
-    { group: "BI & reporting", items: "Power BI, Tableau" },
-    { group: "Charts & cartographie", items: "Recharts, Leaflet / React-Leaflet" },
-    { group: "Dashboards & UI data", items: "Streamlit, Shiny, shadcn/ui" },
-    { group: "Cloud providers", items: "Azure, GCP, AWS, Google Cloud Storage, RunPod" },
-    { group: "Collaboration", items: "GitHub, Postman, Notion, Jira" },
-    { group: "Plateformes IA", items: "Hugging Face, OpenAI, Google AI Studio" },
-  ],
+  ocr: {
+    eyebrow: "Produit personnel · en test",
+    title: "OCR Imo lit un dossier de prêt immobilier.",
+    lead: "Je développe ce produit. Il est déjà en ligne pour les tests, et le développement continue. Je cherche des collaborateurs et des partenaires de financement.",
+    play: "Lire",
+    pause: "Pause",
+    replay: "Revoir",
+    sceneLabel: "Scène",
+    live: "Ouvrir la version de test",
+    write: "Écrire pour en parler",
+    back: "Retour aux projets",
+    scenes: [
+      {
+        kicker: "Le constat",
+        title: "Le dossier se relit encore à la main.",
+        text: "Un courtier ou une agence ouvre plusieurs fois les mêmes pièces : identité, bulletin, avis d'imposition, relevé, compromis. La ressaisie prend du temps et laisse passer des erreurs.",
+      },
+      {
+        kicker: "Le produit",
+        title: "Un PDF ou une photo devient une fiche.",
+        text: "On dépose le document. L'OCR et un modèle de langage en extraient des champs structurés, prêts à être relus ou transmis à un autre logiciel.",
+      },
+      {
+        kicker: "Les pièces",
+        title: "Les documents d'un dossier français.",
+        text: "Identité, revenus, banque, logement et bien : CNI, bulletins, avis d'imposition, relevés, bail, compromis, DPE, KBIS, et d'autres pièces du parcours de prêt.",
+      },
+      {
+        kicker: "Les espaces",
+        title: "Un espace courtier, un portail client.",
+        text: "Le professionnel suit le dossier. Le client dépose ses pièces de son côté. Chaque compte ne voit que ses propres documents.",
+      },
+      {
+        kicker: "L'usage",
+        title: "Une API pour les outils déjà en place.",
+        text: "Le résultat n'est pas seulement un écran. Il peut alimenter le parcours de prêt, un logiciel d'agence ou celui d'un partenaire.",
+      },
+      {
+        kicker: "Où j'en suis",
+        title: "Ouvert aux tests, encore en construction.",
+        text: "L'accès est chiffré, les comptes sont séparés et les données sont hébergées dans l'Union européenne. Je ne présente pas le produit comme un service déjà certifié.",
+      },
+      {
+        kicker: "L'appel",
+        title: "Collaborateurs et partenaires de financement.",
+        text: "Courtiers, agences, éditeurs, investisseurs : si ce dossier vous concerne, écrivons-nous.",
+      },
+    ],
+    blocks: [
+      {
+        title: "À qui il s'adresse",
+        text: "Aux courtiers en prêt immobilier, aux agences qui constituent un dossier, et aux partenaires du crédit qui veulent recevoir des pièces déjà lues. Le client final dépose ses documents dans son portail.",
+      },
+      {
+        title: "Ce qu'il fait aujourd'hui",
+        text: "Dépôt de PDF et d'images, lecture des pièces courantes d'un dossier français, restitution structurée, contrôles de cohérence, espace courtier et portail client. Une API permet de brancher un logiciel existant.",
+      },
+      {
+        title: "Ce que je cherche",
+        text: "Des collaborateurs produit, métier ou technique, et des partenaires prêts à financer la suite : fiabilité de lecture, volume de dossiers et déploiement chez les premiers courtiers.",
+      },
+    ],
+  },
 };
 
 const en: Dictionary = {
@@ -509,7 +571,7 @@ const en: Dictionary = {
   ],
   founder: "Founder of AI & ClairData Solutions",
   heroLead:
-    "Data, AI and web solutions to accelerate digital transformation for businesses.",
+    "I design business products end to end: CRM, marketing platforms and mobile apps, from architecture through production.",
   typewriter: [
     "Data Science",
     "Web Development",
@@ -518,18 +580,89 @@ const en: Dictionary = {
   ],
   ctaProjects: "View my projects",
   ctaExpertise: "Areas of expertise",
+  featured: {
+    eyebrow: "Live",
+    title: "Three products I am carrying",
+    subtitle:
+      "The CRM and WaaW are already in production. Narbi is online, and I am still developing it.",
+    cta: "See these products",
+    roleLabel: "Role",
+    scopeLabel: "Scope",
+    openLabel: "Open product",
+    items: [
+      {
+        id: "crm",
+        name: "CRM Synergie Marketing Group",
+        kicker: "Field sales, network and operations",
+        company:
+          "Synergie Marketing Group (SASU, Six-Fours-les-Plages, France). President: Eric Rostand.",
+        contact: {
+          label: "contact@synergiemarketingroup.fr",
+          href: "mailto:contact@synergiemarketingroup.fr",
+        },
+        role: "Full-stack design and development",
+        status: "In production",
+        live: true,
+        summary:
+          "A production CRM used by several hundred vendors to sell Free, Bouygues and SFR offers.",
+        points: [
+          "Several hundred active vendors, in the field and across the network",
+          "Operator partners: Free, Bouygues and SFR",
+          "From prospect to invoice: recruiting, commissions, referrals and real-time dashboards",
+        ],
+        stack: ["React", "TypeScript", "Node.js", "PostgreSQL", "WebSocket"],
+        href: "https://crm.synergiemarketingroup.fr",
+      },
+      {
+        id: "waaw",
+        name: "WaaW",
+        kicker: "Multichannel marketing for shops",
+        company: "WaaW Solutions Inc., Montreal (Quebec)",
+        role: "Product, architecture and ongoing delivery",
+        status: "In production",
+        live: true,
+        summary:
+          "A production platform: shop operations, social publishing, WhatsApp and AI-generated marketing videos.",
+        points: [
+          "Already live: sales, stock, invoices and publishing on Facebook, Instagram, TikTok, YouTube, WhatsApp, LinkedIn, Snapchat and Pinterest",
+          "AI marketing video already connected (Sora, Kling and others) from real product data",
+          "AI agent planned for 2027: recommendations from sales and stock, video, publishing and a performance report",
+        ],
+        stack: ["ASP.NET", "Node.js", "React", "SQL Server", "Redis"],
+        href: "https://www.waaw.cloud/",
+      },
+      {
+        id: "narbi",
+        name: "Narbi",
+        kicker: "Player app and partner space",
+        company: "Fintech Sénégal. Licensed in Senegal.",
+        role: "Mobile app, player site and partner program",
+        status: "In development",
+        live: false,
+        summary:
+          "Already online, still in development. An app to bet and play, plus a partner space to refer people, track revenue and follow payouts.",
+        points: [
+          "Sports, live and esports betting and casino, with account, bet slip and wallet",
+          "Partner space: signup, promo code, player links and partner links",
+          "Partner dashboard: statistics, referred players and payout history",
+        ],
+        stack: ["Flutter", "Dart", "React", "API REST"],
+        links: [
+          { label: "Player site", href: "https://narbi.sn" },
+          { label: "Partner space", href: "https://partenaires.narbi.sn/" },
+        ],
+      },
+    ],
+  },
   home: {
     expertiseTitle: "My areas of expertise",
     expertiseSubtitle:
-      "Data, AI and web solutions designed to deliver real business value.",
+      "Six areas, from the business product through to production.",
     skillsTitle: "Technical skills",
-    languagesTitle: "Languages",
-    visualizationTitle: "Visualization",
-    cloudTitle: "Cloud & Collaboration",
-    highlightsTitle: "Recent work",
-    discoverTitle: "Explore my projects",
+    highlightsTitle: "What these products cover",
+    discoverTitle: "The rest of the portfolio",
     discoverText:
-      "Data/AI, business platforms, CRM, WhatsApp automation and applied AI solutions.",
+      "Data, AI, automation and other delivered platforms, alongside the CRM, WaaW and Narbi.",
     discoverCta: "View portfolio",
   },
   about: {
@@ -537,14 +670,15 @@ const en: Dictionary = {
     subtitle:
       "Data Scientist, full-stack developer and AI & automation specialist.",
     educationTitle: "Education",
-    domainsTitle: "Areas of focus",
+    domainsTitle: "Areas of expertise",
     domainsSubtitle:
-      "Data, AI, web, mobile and automation — from idea to production.",
+      "The same six areas, with the detail of what I take on.",
     softSkillsTitle: "Soft skills",
     intro: [
-      "I am Alioune Gaye, a Data Scientist, statistician and full-stack developer focused on AI products, business automation and web/mobile platforms.",
-      "I work end to end: requirements framing, technical architecture, development, deployment and continuous improvement.",
-      "My goal is to turn data into business value through concrete, robust, high-performing and scalable solutions.",
+      "I am Alioune Gaye, a Data Scientist, statistician and full-stack developer. I build AI products, business automation and web and mobile platforms.",
+      "I build the CRM for Synergie Marketing Group, the platform for WaaW Solutions Inc. and Narbi for Fintech Sénégal. The first two are in production. Narbi is already online, and I am still developing it.",
+      "I work end to end: framing, architecture, development, deployment and continuous improvement.",
+      "My goal is to turn a business need into a product that is reliable, fast and usable every day.",
     ],
     education: [
       "Master's in Statistics, Modeling and Data Science – Université Claude Bernard Lyon 1 (Bac +5)",
@@ -552,43 +686,51 @@ const en: Dictionary = {
     ],
     domains: [
       {
-        category: "Data Science & Analytics",
+        category: "Business products",
         items: [
-          "Exploratory analysis, advanced statistics and predictive modeling to turn data into actionable insights",
-          "Complex data processing: cleaning, feature engineering, time series and dataset quality",
-          "Visualization, reporting and decision dashboards (Power BI, Streamlit, custom dashboards)",
+          "CRMs, marketing platforms and mobile apps built for daily use",
+          "Full journeys: prospecting, sales, payments, recruiting or a partner space",
+          "From framing to a live product, then to the next releases",
         ],
       },
       {
-        category: "AI & Machine Learning",
+        category: "Data science",
         items: [
-          "Design, training and optimization of ML / DL models (classification, regression, NLP, vision)",
-          "Applied AI: RAG, OCR, LLMs and process automation on structured and unstructured data",
-          "Production deployment of data/AI solutions (APIs, pipelines, monitoring, light MLOps)",
+          "Statistics, data preparation and predictive models",
+          "Scoring, segmentation and reading business indicators",
+          "Dashboards for sales, recruiting and finance",
         ],
       },
       {
-        category: "Web Development",
+        category: "Applied AI",
         items: [
-          "Modern full-stack applications (React, Next.js, Vite, TypeScript) with polished UI and high performance",
-          "Secure REST APIs, authentication (JWT, sessions, OAuth) and business integrations (payments, email, WhatsApp)",
-          "CRM, business platforms and collaborative tools: dashboards, real-time (WebSocket), PDF/Excel exports",
+          "LLMs, RAG and OCR on documents and internal knowledge bases",
+          "Marketing content generated from real product data",
+          "Vision and deep learning when the useful data is an image",
         ],
       },
       {
-        category: "Mobile Development",
+        category: "Web and mobile interfaces",
         items: [
-          "iOS / Android apps with React Native, Expo and Flutter",
-          "Mobile experiences connected to backends (APIs, secure auth, notifications, WebView)",
-          "Mobile release and industrialization (EAS Build, stores, multi-environment setup)",
+          "Web interfaces with React, Next.js and TypeScript",
+          "Android and iOS apps with Flutter and Expo",
+          "Clear journeys for vendors, shop owners, players and partners",
         ],
       },
       {
-        category: "Automation & Integrations",
+        category: "APIs and integrations",
         items: [
-          "WhatsApp automation, workers, queues (Bull/BullMQ) and scheduled jobs",
-          "Cloud and third-party integrations: Stripe, Twilio, Google APIs, SendGrid, cloud storage",
-          ".NET / Node.js architecture for existing business systems (ASP.NET MVC, SQL Server, IIS)",
+          "Node.js and .NET APIs, PostgreSQL and SQL Server",
+          "Authentication, real-time updates and job queues",
+          "WhatsApp, payments, email and PDF or Excel exports",
+        ],
+      },
+      {
+        category: "Production",
+        items: [
+          "Deployment, environments and updates that keep the service available",
+          "Security, performance and monitoring of live applications",
+          "Fixes and evolution of products people already use",
         ],
       },
     ],
@@ -602,98 +744,62 @@ const en: Dictionary = {
   projectsPage: {
     title: "My projects",
     subtitle:
-      "Structured portfolio: Data/AI, digital products and business platforms.",
+      "The three live products, then the other platforms and the data projects.",
   },
   footer: { contacts: "Contact" },
   services: [
     {
-      icon: "chart",
-      title: "Data Science & Analytics",
+      icon: "building",
+      title: "Business products",
       description:
-        "End-to-end data science support: data cleaning and preparation, ML and Deep Learning model design and optimization, performance evaluation, KPI visualization and production deployment of actionable predictive solutions.",
+        "CRMs, marketing platforms and mobile apps, designed for the teams who use them every day.",
+    },
+    {
+      icon: "chart",
+      title: "Data science",
+      description:
+        "Statistics, data preparation, predictive models and dashboards for decisions based on reliable numbers.",
     },
     {
       icon: "brain",
-      title: "Generative & Predictive AI",
+      title: "Applied AI",
       description:
-        "LLMs, RAG, OCR and ML/DL models to automate business tasks and improve operational performance.",
-    },
-    {
-      icon: "cog",
-      title: "API & Automation",
-      description:
-        "Robust API design and automated workflows (CRON, workers, third-party integrations, notifications).",
-    },
-    {
-      icon: "server",
-      title: "Backend Development",
-      description:
-        "Node.js, Express, TypeScript, Django, PostgreSQL/SQL Server, secure authentication and real-time services.",
+        "LLMs, RAG, OCR and content generation, connected to real documents and data.",
     },
     {
       icon: "layout",
-      title: "Web & Mobile Frontend",
+      title: "Web and mobile interfaces",
       description:
-        "React, Next.js, Vite, Tailwind, shadcn/ui, React Native, Expo and Flutter for web, Android and iOS.",
+        "React, Next.js, Flutter and Expo, for web, Android and iOS.",
     },
     {
-      icon: "puzzle",
-      title: "Business Integrations",
+      icon: "server",
+      title: "APIs and integrations",
       description:
-        "WhatsApp, OAuth, Google APIs, SendGrid/Nodemailer, payments (Stripe, PayPal, Wave), PDF/CSV/FEC/SEPA.",
-    },
-    {
-      icon: "dashboard",
-      title: "Dashboards & Reporting",
-      description:
-        "Power BI, Streamlit and custom web dashboards to track sales, productivity, recruiting and finance.",
-    },
-    {
-      icon: "database",
-      title: "Data Architecture",
-      description:
-        "Schema design, migrations, ETL, data quality and SQL optimization for reliable systems.",
-    },
-    {
-      icon: "graduation",
-      title: "Training & Mentoring",
-      description:
-        "Tailored coaching in full-stack development, data/AI, project best practices and skill building.",
-    },
-    {
-      icon: "building",
-      title: "Business CRM Solutions",
-      description:
-        "Field-ready CRMs: prospects, sales, commissions, recruiting, billing and operational follow-up.",
+        "Node.js, .NET, PostgreSQL, SQL Server, WhatsApp, payments and real-time updates.",
     },
     {
       icon: "cloud",
-      title: "Cloud, DevOps & Quality",
+      title: "Production",
       description:
-        "CI/CD, containerization, monitoring, security, performance and production hardening.",
-    },
-    {
-      icon: "tool",
-      title: "Product Consulting & Framing",
-      description:
-        "Functional/technical audits, roadmap prioritization, MVP definition and architecture to ship faster.",
+        "Deployment, security, performance and monitoring of applications already in service.",
     },
   ],
   highlights: [
     {
       title: "CRM Synergie Marketing Group",
       description:
-        "Full business CRM (prospects, clients, sales, commissions) — Node.js, React, PostgreSQL, WebSocket.",
+        "In production. Several hundred vendors, with Free, Bouygues and SFR as operator partners.",
     },
     {
-      title: "Real-Estate OCR & LLM API",
+      title: "WaaW",
       description:
-        "Extraction, validation and structuring of administrative documents (ID cards, payslips, contracts).",
+        "In production. Shop, social networks, WhatsApp and AI video. AI agent planned for 2027.",
     },
     {
-      title: "Multilingual Legal AI Agent",
+      title: "Narbi",
       description:
-        "French/Arabic RAG assistant (OpenAI + FAISS) to query an internal document knowledge base.",
+        "Online, still in development. Player app and partner space: promo code, referrals, statistics and payouts.",
     },
   ],
   projectSections: [
@@ -783,37 +889,29 @@ const en: Dictionary = {
       title: "Platforms & Automation",
       projects: [
         {
-          title: "WaaW — Social + WhatsApp Platform",
-          description:
-            "Multichannel marketing web platform: social publishing, OAuth, WhatsApp Web, mass broadcasting, analytics and marketing video generation.",
-          images: ["/waaw-login.png", "/waaw-home.png"],
-          link: { label: "Open application", href: "https://www.waaw.cloud/" },
-          tags: ["Node.js", "Expo", "WhatsApp", "AI"],
-          details: [
-            {
-              label: "Vision",
-              text: "Centralize multichannel marketing creation, organization and distribution in one place.",
-            },
-            {
-              label: "Focus",
-              text: "WhatsApp Web, full history, analytical insights and automated video workflow.",
-            },
-          ],
-        },
-        {
           title: "Vetafrik — Showcase Site & WhatsApp Server",
           description:
             "Animal nutrition commercial showcase with WhatsApp ordering and automatic PDF voucher generation.",
-          image: "/veta.png",
           link: { label: "Visit website", href: "https://vetafrik.com/fr" },
           tags: ["Next.js", "SQL Server", "WhatsApp"],
         },
         {
-          title: "OCR & LLM API for Real-Estate Documents",
+          title: "OCR Imo — mortgage-file reading",
           description:
-            "Automatic extraction of structured data from PDFs and images using OCR and LLMs.",
+            "My own product, already online for testing and still in development. It reads the documents in a property file and returns structured data for brokers, agencies and their clients.",
           image: "/api_ocr.png",
-          tags: ["OCR", "LLM", "API"],
+          tags: ["Own product", "In testing", "OCR", "LLM"],
+          details: [
+            {
+              label: "Audience",
+              text: "Mortgage brokers, estate agencies and property-credit partners.",
+            },
+            {
+              label: "Looking for",
+              text: "Collaborators and financing partners.",
+            },
+          ],
+          link: { label: "Watch the film and presentation", href: "/ocr" },
         },
         {
           title: "Multilingual Legal AI Agent",
@@ -824,45 +922,71 @@ const en: Dictionary = {
         },
       ],
     },
-    {
-      id: "crm",
-      title: "Business CRM Platform",
-      projects: [
-        {
-          title: "Full-Stack Business CRM — Field Sales / Telecom",
-          description:
-            "Complete CRM: customer lifecycle, multi-system commissions, recruiting, billing/accounting, internal messaging and analytics.",
-          image: "/crm.png",
-          tags: ["React", "Node.js", "PostgreSQL", "WebSocket"],
-          details: [
-            {
-              label: "Value",
-              text: "Centralize commercial activity from prospect to invoice with full traceability and audit.",
-            },
-            {
-              label: "Stack",
-              text: "React 18, TypeScript, Vite, Node.js, Express, PostgreSQL, Drizzle ORM, WebSocket.",
-            },
-          ],
-        },
-      ],
-    },
   ],
   techSkills: buildTechSkills("en"),
-  languages: [
-    { group: "Data & AI", items: "Python, R, SQL, Stata" },
-    { group: "Full-stack web", items: "TypeScript, JavaScript, HTML / CSS" },
-    { group: "Backend & mobile", items: "C# (.NET), Dart (Flutter), Node.js runtime" },
-    { group: "Systems & scripting", items: "C++, Bash, PowerShell, T-SQL" },
-  ],
-  tools: [
-    { group: "BI & reporting", items: "Power BI, Tableau" },
-    { group: "Charts & mapping", items: "Recharts, Leaflet / React-Leaflet" },
-    { group: "Dashboards & data UI", items: "Streamlit, Shiny, shadcn/ui" },
-    { group: "Cloud providers", items: "Azure, GCP, AWS, Google Cloud Storage, RunPod" },
-    { group: "Collaboration", items: "GitHub, Postman, Notion, Jira" },
-    { group: "AI platforms", items: "Hugging Face, OpenAI, Google AI Studio" },
-  ],
+  ocr: {
+    eyebrow: "Own product · in testing",
+    title: "OCR Imo reads a mortgage file.",
+    lead: "I am building this product. It is already online for testing, and development continues. I am looking for collaborators and financing partners.",
+    play: "Play",
+    pause: "Pause",
+    replay: "Replay",
+    sceneLabel: "Scene",
+    live: "Open the test version",
+    write: "Write to discuss it",
+    back: "Back to projects",
+    scenes: [
+      {
+        kicker: "The problem",
+        title: "The file is still retyped by hand.",
+        text: "A broker or an agency opens the same papers several times: identity, payslip, tax notice, bank statement, purchase agreement. Retyping takes time and lets errors through.",
+      },
+      {
+        kicker: "The product",
+        title: "A PDF or a photo becomes a record.",
+        text: "The document is uploaded. OCR and a language model extract structured fields, ready to be reviewed or sent to another system.",
+      },
+      {
+        kicker: "The papers",
+        title: "The documents in a French property file.",
+        text: "Identity, income, banking, housing and the property: ID cards, payslips, tax notices, statements, leases, purchase agreements, energy reports, company extracts, and other papers in the loan path.",
+      },
+      {
+        kicker: "The spaces",
+        title: "A broker workspace and a client portal.",
+        text: "The professional follows the file. The client uploads papers on their side. Each account sees only its own documents.",
+      },
+      {
+        kicker: "The use",
+        title: "An API for tools already in place.",
+        text: "The result is not only a screen. It can feed the loan path, an agency system, or a partner's software.",
+      },
+      {
+        kicker: "Where it stands",
+        title: "Open for testing, still being built.",
+        text: "Access is encrypted, accounts are separated, and data is hosted in the European Union. I do not present the product as a certified service.",
+      },
+      {
+        kicker: "The call",
+        title: "Collaborators and financing partners.",
+        text: "Brokers, agencies, software publishers, investors: if this file concerns you, let's write.",
+      },
+    ],
+    blocks: [
+      {
+        title: "Who it is for",
+        text: "Mortgage brokers, agencies building a file, and credit partners who want papers already read. The end client uploads documents through their portal.",
+      },
+      {
+        title: "What it does today",
+        text: "PDF and image upload, reading of the common papers in a French file, structured output, consistency checks, a broker workspace and a client portal. An API can connect an existing system.",
+      },
+      {
+        title: "What I am looking for",
+        text: "Product, domain or technical collaborators, and partners ready to finance the next step: reading reliability, file volume, and deployment with the first brokers.",
+      },
+    ],
+  },
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { fr, en };

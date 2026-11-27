@@ -45,13 +45,30 @@ export function Hero() {
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-400 md:text-[0.925rem]">
               {t.heroLead}
             </p>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2 md:justify-start">
+              {t.featured.items.map((item) => (
+                <a
+                  key={item.id}
+                  href="#en-cours"
+                  className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white/90 transition hover:border-white/40 hover:bg-white/15"
+                >
+                  {item.name}
+                </a>
+              ))}
+            </div>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-3 md:justify-start">
-              <Link
-                href="/projects"
+              <a
+                href="#en-cours"
                 className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-100"
               >
-                {t.ctaProjects}
+                {t.featured.cta}
                 <ArrowRight size={15} />
+              </a>
+              <Link
+                href="/projects"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/20 px-4 py-2 text-sm font-medium text-white/90 transition hover:border-white/35 hover:bg-white/5"
+              >
+                {t.ctaProjects}
               </Link>
               <a
                 href="#expertise"

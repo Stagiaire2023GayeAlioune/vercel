@@ -43,12 +43,13 @@ export function ProjectCard({ project }: { project: Project }) {
         {project.link && (
           <Link
             href={project.link.href}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...(project.link.href.startsWith("/")
+              ? {}
+              : { target: "_blank", rel: "noopener noreferrer" })}
             className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 hover:text-indigo-800"
           >
             {project.link.label}
-            <ExternalLink size={14} />
+            {!project.link.href.startsWith("/") && <ExternalLink size={14} />}
           </Link>
         )}
       </div>
